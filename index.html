@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Rahasia Cinta</title>
+    <style>
+        /* --- Palet Warna: Cokelat Tua Elegan --- */
+        /* Body: #4A2E24 | Header/Password BG: #7A4B3A | Content BG: #8C553F */
+        /* Aksen/Button: #B56550 | Teks Utama: #F0E6D6 */
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #4A2E24;
+            transition: background-color 0.5s;
+        }
+
+        /* --- HALAMAN PASSWORD --- */
+        #password-screen {
+            background-color: #7A4B3A;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        #password-screen label {
+            color: #F0E6D6;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #password-screen input[type="password"] {
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #C59C8C;
+            border-radius: 6px;
+            width: 200px;
+            text-align: center;
+            background-color: #F8F8F8;
+            font-size: 1.1em;
+            outline: none;
+            color: #4A2E24;
+            font-weight: bold;
+        }
+
+        #password-screen button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            background-color: #B56550;
+            color: white;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #password-screen button:hover {
+            background-color: #D37C67;
+        }
+        
+        /* --- PESAN WELCOME --- */
+        #welcome-message {
+            display: none;
+            font-size: 4em;
+            color: #F0E6D6;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            position: absolute;
+            z-index: 10;
+            font-weight: 300;
+            animation: fadeOut 5s forwards;
+        }
+
+        /* --- HALAMAN KONTEN UTAMA --- */
+        #content-screen {
+            display: none;
+            width: 95%;
+            max-width: 700px;
+            background-color: #8C553F;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            min-height: 400px;
+            animation: scaleIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        #content-screen .header {
+            display: flex;
+            justify-content: center;
+            background-color: #7A4B3A;
+            padding: 15px 0;
+            gap: 20px;
+            border-bottom: 1px solid #5D3A2C;
+        }
+
+        .header-item {
+            cursor: pointer;
+            padding: 10px 20px;
+            color: #F0E6D6;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 1.1em;
+        }
+
+        .header-item.active {
+            background-color: #5D3A2C;
+            color: #F0E6D6;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-area {
+            min-height: 350px;
+            padding: 30px;
+            color: #F0E6D6;
+            text-align: left;
+            line-height: 1.8;
+            background-color: #8C553F;
+        }
+
+        .main-area h3 {
+            color: #D37C67;
+            border-bottom: 2px solid #5D3A2C;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 400;
+        }
+
+        /* Gaya Story */
+        .story-text {
+            border-left: 4px solid #B56550;
+            padding-left: 15px;
+            font-style: italic;
+            font-size: 1.05em;
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .story-footer {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 0.9em;
+            color: #C59C8C;
+        }
+
+        /* Gaya Music List */
+        .music-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .music-list li {
+            margin-bottom: 12px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            background-color: #7A4B3A;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .music-list a {
+            color: #F0E6D6;
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+        }
+
+        /* --- Gaya Galeri Foto Baru --- */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 10px;
+            text-align: center;
+        }
+        .photo-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 150px; /* Tinggi seragam untuk tampilan grid yang rapi */
+            object-fit: cover; /* Memastikan gambar terisi penuh tanpa distorsi */
+            display: block;
+        }
+        .photo-caption {
+            background-color: #7A4B3A;
+            color: #F0E6D6;
+            padding: 8px;
+            font-size: 0.9em;
+        }
+        
+        /* Keyframes untuk Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 0; transform: scale(0.5); }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0; transform: scale(1.1); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen">
+        <label for="password-input">Enter the secret code</label>
+        <input type="password" id="password-input" placeholder="love" autofocus>
+        <button onclick="checkPassword()">Enter</button>
+        <p id="error-message" style="color: #F8D7DA; background-color: #B56550; padding: 5px 10px; border-radius: 4px; margin: 15px 0 0; display: none; font-size: 0.9em; font-weight: bold;">Kode salah! Coba lagi.</p>
+    </div>
+
+    <div id="welcome-message">
+        welcome my love
+    </div>
+
+    <div id="content-screen">
+        <div class="header">
+            <div class="header-item active" data-content="story" onclick="loadContent('story', this)">💖 Story</div>
+            <div class="header-item" data-content="photos" onclick="loadContent('photos', this)">📷 Memories</div> <div class="header-item" data-content="music" onclick="loadContent('music', this)">🎵 Playlist</div>
+        </div>
+        
+        <div class="main-area" id="main-area">
+            </div>
+    </div>
+
+    <script>
+        const correctPassword = "love";
+        const passwordScreen = document.getElementById('password-screen');
+        const contentScreen = document.getElementById('content-screen');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const passwordInput = document.getElementById('password-input');
+        const errorMessage = document.getElementById('error-message');
+        const mainArea = document.getElementById('main-area');
+        const headerItems = document.querySelectorAll('.header-item');
+
+        // DAFTAR FOTO Anda (GANTI INI SESUAI DENGAN NAMA FILE DAN LOKASI FOTO ANDA)
+        const photoList = [
+            { src: 'img/img1.png', caption: 'gumus' },
+            { src: 'img/img2.png', caption: 'cantik' },
+            { src: 'img/img3.png', caption: 'lusyu' },
+            { src: 'img/img4.png', caption: 'awwww' },
+            { src: 'img/img5.png', caption: 'love banget' },
+            { src: 'img/img6.png', caption: 'cinta' },
+            // TAMBAHKAN FOTO LAIN DI SINI
+        ];
+
+        // Fungsi untuk mengganti konten di main-area
+        function loadContent(contentType, clickedElement) {
+            // Hapus status active dari semua tombol
+            headerItems.forEach(item => item.classList.remove('active'));
+            // Tambahkan status active ke tombol yang diklik
+            if (clickedElement) {
+                clickedElement.classList.add('active');
+            }
+
+            let contentHTML = '';
+            
+            switch(contentType) {
+                case 'story':
+                    contentHTML = `
+                        <h3>My Heartfelt Apology</h3>
+                        <div class="story-text">
+                            <p>I truly apologize for everything that happened.
+                            I never meant to hurt you or make you feel upset,
+                            but I know now that I was wrong.
+                            Your feelings mean more to me than I can put into words.
+                            I want to make things right slowly and with all my heart.
+                            Please know that my regret is sincere.</p>
+                        </div>
+                        <p style="text-align: center; font-size: 1.1em; font-weight: bold; color: #D37C67;">"You are everything to me."</p>
+                        <p class="story-footer"><strong>Update:</strong> 16 December 2025</p>
+                    `;
+                    break;
+                
+                case 'photos': // KASUS BARU UNTUK FOTO
+                    let photosHTML = photoList.map(photo => `
+                        <div class="photo-item">
+                            <img src="${photo.src}" alt="${photo.caption}">
+                            <div class="photo-caption">${photo.caption}</div>
+                        </div>
+                    `).join('');
+
+                    contentHTML = `
+                        <h3>Sweet Memories</h3>
+                        <p style="text-align: center; margin-bottom: 25px; color: #C59C8C;">A thousand words cannot describe your beauty</p>
+                        <div class="photo-gallery">
+                            ${photosHTML}
+                        </div>
+                    `;
+                    break;
+
+                case 'music':
+                    contentHTML = `
+                        <h3>Our Special Playlist</h3>
+                        <p style="text-align: center; margin-bottom: 25px; color: #C59C8C;">Songs that accompany every special moment. Click the title to listen!</p>
+                        <ul class="music-list">
+                            <li>
+                                <a href="https://youtu.be/l8yh5ZsjCTk?si=McK0rc70h5WjTROm" target="_blank">
+                                    Secret Love Song
+                                   
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://youtu.be/btIQvYcLNoI?si=NgAOOGKYit5ARiWt" target="_blank">
+                                    Secret Love Song
+                                    
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://youtu.be/TUtVr7cnsNU?si=KpMS261JlagRI-_I" target="_blank">
+                                    Secret Love Song
+                        
+                                </a>
+                            </li>
+                        </ul>
+                        <small style="color: #A97C6A; display: block; text-align: center; margin-top: 30px;">*Links will open in a new tab (YouTube).</small>
+                    `;
+                    break;
+                default:
+                    contentHTML = '<h3>Selamat Datang</h3><p style="text-align: center; color: #C59C8C;">Pilih salah satu menu di atas untuk melihat pesan dan kenangan spesial.</p>';
+            }
+
+            mainArea.innerHTML = contentHTML;
+        }
+
+        // --- FUNGSI UTAMA UNTUK PASSWORD ---
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        function checkPassword() {
+            const enteredPassword = passwordInput.value.trim().toLowerCase();
+
+            if (enteredPassword === correctPassword) {
+                passwordScreen.style.display = 'none';
+                
+                welcomeMessage.style.display = 'block';
+                welcomeMessage.style.animation = 'fadeOut 5s forwards';
+
+
+                setTimeout(() => {
+                    welcomeMessage.style.display = 'none';
+                    contentScreen.style.display = 'block';
+                    
+                    // Muat konten default (Story)
+                    loadContent('story', document.querySelector('[data-content="story"]'));
+                }, 5000); // Durasi animasi
+            } else {
+                errorMessage.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000); 
+            }
+        }
+    </script>
+</body>
+</html>
